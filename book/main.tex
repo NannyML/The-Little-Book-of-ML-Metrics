@@ -440,6 +440,45 @@ label={[yshift=-7.5mm]above:\strut\textbf{Weaknesses}}, anchor=north west] (b) a
         where level=2{if n children=0{}{text width=3.1cm}}{},
     },
 }
+% ---------- Step map: numbered questions, each answer read across to a metric ----------
+% Three levels, each with one signal: bold for what you scan (questions,
+% families, metrics), black for a follow-up question, gray for its answers and
+% page numbers. A hairline closes each family; nothing else decorates the page.
+%   \mapstep{1}{Question?}
+%   \mapanswer{answer}{\mref{..}{..}}
+%   \mapfamily{Family}{\mapask{Follow-up?} \mapcase{case}{\mref..} ...}
+\newcommand{\mapsize}{\fontsize{9.6}{11.7}\selectfont}
+\newlength{\mapfamw}\setlength{\mapfamw}{31mm}
+\newlength{\mapcasew}\setlength{\mapcasew}{45.5mm}
+\colorlet{mapsoft}{black!58}
+\newcommand{\mapref}[2]{\textbf{#1}~{\color{mapsoft}\pageref{#2}}}
+\newcommand{\mapmetric}[1]{{\raggedright\mapsize\nohyph\let\\\newline\let\mref\mapref\noindent#1\par}}
+\newcommand{\maprule}{\par\vspace{3.5pt}{\color{black!14}\hrule height 0.4pt}\vspace{4pt}}
+\newcommand{\mapstep}[2]{%
+    \par\vspace{14pt}\noindent{\fontsize{11.5}{14}\selectfont\bfseries #1\enspace #2\par}\vspace{9pt}}
+\newcommand{\mapanswer}[2]{%
+    \noindent\parbox[t]{\dimexpr\mapfamw+\mapcasew\relax}{\raggedright\rightskip=2mm plus 1fil\mapsize\nohyph #1}%
+    \parbox[t]{\dimexpr\linewidth-\mapfamw-\mapcasew\relax}{\mapmetric{#2}}\maprule}
+\newcommand{\mapfamily}[2]{%
+    \noindent\parbox[t]{\mapfamw}{\raggedright\rightskip=2mm plus 1fil\mapsize\bfseries\nohyph #1}%
+    \parbox[t]{\dimexpr\linewidth-\mapfamw\relax}{\mapsize\setlength{\parskip}{0pt}#2}\maprule}
+\newcommand{\mapask}[1]{{\raggedright\nohyph\noindent #1\par}\vspace{2.5pt}}
+\newcommand{\mapcase}[2]{%
+    \noindent\parbox[t]{\mapcasew}{\raggedright\rightskip=2mm plus 1fil\mapsize\nohyph\leavevmode\color{mapsoft}#1}%
+    \parbox[t]{\dimexpr\linewidth-\mapcasew\relax}{\mapmetric{#2}}\par\vspace{2.5pt}}
+% ---------- Route map: two questions; each answer lists its metrics with a short note ----------
+%   \mapstep{1}{Question?}
+%   \maproute{answer}{\mapm{Metric}{sec:label}{note} \mapm{..}{..}{..}}
+\newlength{\maproutew}\setlength{\maproutew}{28mm}
+\newlength{\mapmetricw}\setlength{\mapmetricw}{27.5mm}
+\newcommand{\maprsize}{\fontsize{9.8}{12.2}\selectfont}
+\newcommand{\maproute}[2]{%
+    \noindent\parbox[t]{\maproutew}{\raggedright\rightskip=2mm plus 1fil\maprsize\nohyph #1}%
+    \parbox[t]{\dimexpr\linewidth-\maproutew\relax}{\maprsize\setlength{\parskip}{0pt}#2}\par\vspace{8pt}}
+% a metric, its page and why you would pick it
+\newcommand{\mapm}[3]{%
+    \noindent\parbox[t]{\mapmetricw}{\raggedright\rightskip=0pt plus 1fil\maprsize\nohyph\textbf{#1}~{\color{mapsoft}\pageref{#2}}}%
+    \parbox[t]{\dimexpr\linewidth-\mapmetricw\relax}{\raggedright\maprsize\nohyph\leavevmode\color{mapsoft}#3}\par\vspace{1.5pt}}
 % \begin{decisionmap}{band}{accent}{title}{subtitle} ... \end{decisionmap}
 \newcount\mapstartpage
 \newenvironment{decisionmap}[4]{%

@@ -6,37 +6,34 @@ How we combine the errors changes what the score tells us. Averaging their absol
 This chapter explains these ways of measuring error and when each is useful. We also look at how to compare a model with a simple baseline, such as always predicting the average delivery time from past data, and at measures for tasks such as predicting counts or the direction of change.}{In this chapter}
 
 % ---------- Decision map ----------
-\begin{decisionmap}{cyanlight}{cyanaccent}{Which regression metric?}{Follow the branches to a metric. The number next to it is its page.}
-\maproot{What does the model predict?}
-\begin{forest} dmap, compact
-[, coordinate, l sep=0pt
-  [{\dl{a quantile or interval bound}{\mref{Pinball Loss}{sec:pinball-loss}}}]
-  [{\dm{a value}{How should we read the error?}}
-    [{\dm{in target units}{Penalize big misses more?}}
-      [{\dl{yes}{\mref{RMSE}{sec:rmse}; \mref{MSE}{sec:mse} in squared units}}]
-      [{\dl{no}{\mref{MAE}{sec:mae}}}]
-    ]
-    [{\dm{as a percentage}{Zeros or tiny target values?}}
-      [{\dl{no}{\mref{MAPE}{sec:mape}}}]
-      [{\dl{yes: weight by volume}{\mref{wMAPE}{sec:wmape}}}]
-      [{\dl{yes: keep it bounded}{\mref{sMAPE}{sec:smape}}}]
-    ]
-    [{\dl{against a naive forecast}{\mref{MASE}{sec:mase}}}]
-    [{\dl{by its direction only}{\mref{MDA}{sec:mda}}}]
-    [{\dl{in log space}{\mref{MSLE}{sec:msle}, \mref{RMSLE}{sec:rmsle}}}]
-    [{\dm{as a deviance}{What kind of target?}}
-      [{\dl{counts}{\mref{MPD}{sec:mpd}}}]
-      [{\dl{positive and skewed}{\mref{MGD}{sec:mgd}}}]
-    ]
-    [{\dm{as improvement\\over a baseline}{Which error?}}
-      [{\dl{squared error vs.\ mean}{\mref{R-squared}{sec:r-squared}}}]
-      [{\dl{absolute error vs.\ median}{\mref{D2}{sec:d2}}}]
-      [{\dl{error variance, ignoring\\a constant bias}{\mref{Explained Variance Score}{sec:explained-variance-score}}}]
-    ]
-  ]
-]
-\end{forest}
-\mapnotes{Compare models on the same test cases. If MAE and RMSE favor different models, inspect the largest errors: RMSE gives those errors more weight.}
+\begin{decisionmap}{cyanlight}{cyanaccent}{Choosing a regression metric}{These questions guide you to pick a metric depending on what your model predicts and how you want to read its errors.}
+\mapstep{1}{What does your model predict?}
+\maproute{A quantile or an interval bound}{\textbf{Pinball Loss}~{\color{mapsoft}\pageref{sec:pinball-loss}}}
+\maproute{A single value}{Go to question 2}
+\mapstep{2}{How should the error be read?}
+\maproute{In target units}{%
+    \mapm{MAE}{sec:mae}{every miss counts at face value}
+    \mapm{MSE}{sec:mse}{big misses count extra}
+    \mapm{RMSE}{sec:rmse}{MSE, back in your units}}
+\maproute{As a percentage}{%
+    \mapm{MAPE}{sec:mape}{\% of each actual; zeros not allowed}
+    \mapm{sMAPE}{sec:smape}{\% of the actual--forecast average}
+    \mapm{wMAPE}{sec:wmape}{\% of the total; zeros allowed}}
+\maproute{On a log scale}{%
+    \mapm{MSLE}{sec:msle}{errors as ratios, not differences}
+    \mapm{RMSLE}{sec:rmsle}{MSLE, in log units}}
+\maproute{Against a naive forecast}{%
+    \mapm{MASE}{sec:mase}{comparable across series}}
+\maproute{By direction only}{%
+    \mapm{MDA}{sec:mda}{rise or fall, not by how much}}
+\maproute{As a deviance}{%
+    \mapm{MPD}{sec:mpd}{for predicted counts}
+    \mapm{MGD}{sec:mgd}{for positive amounts}}
+\maproute{As improvement over a baseline}{%
+    \mapm{R-squared}{sec:r-squared}{squared error vs.\ the mean}
+    \mapm{D2}{sec:d2}{absolute error vs.\ the median}
+    \mapm{Explained Variance Score}{sec:explained-variance-score}{R-squared without the average error}}
+\mapnotes{You'll usually want more than one metric, because each shows a different side of the errors. When two of them disagree, look at the predictions behind the difference.}
 \end{decisionmap}
 
 % ---------- MAE ----------
