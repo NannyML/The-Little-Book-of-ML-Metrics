@@ -68,7 +68,7 @@ Use the confusion matrix when you want the full per-class breakdown of correct v
 }
 {
 \item Doesn't summarize to a single number. For model selection, leaderboards, or hyperparameter tuning you still need a derived metric.
-\item Large matrices can be hard to inspect. Clear labels, class ordering and per-class summaries help; keep class counts alongside normalized rates.
+\item Large matrices are hard to inspect, and many cells rest on a handful of examples, so their rates are noisy. Keep class counts alongside normalized rates.
 }
 \metricsecondpage
 \thispagestyle{customstyle}
