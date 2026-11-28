@@ -12,20 +12,18 @@ same idea, and shared words can hide a change in meaning. The GenAI chapter adds
 account for the context in which words appear.}{In this chapter}
 
 % ---------- Decision map ----------
-\begin{decisionmap}{cyanhard}{cyanaccent}{Which NLP metric?}{Follow the branches to a metric. The number next to it is its page.}
-\maproot{What is the task?}
-\begin{forest} dmap, large, where n children=0{text width=5.3cm}{}
-[, coordinate, l sep=0pt
-  [{\dm{text with references,\\such as translation}{What do you count?}}, text width=3.6cm
-    [{\dl{$n$-gram precision, over the corpus}{\mref{BLEU}{sec:bleu}}}]
-    [{\dl{synonyms too, per sentence}{\mref{METEOR}{sec:meteor}}}]
-    [{\dl{edits to reach the reference}{\mref{TER}{sec:ter}}}]
-  ]
-  [{\dl{summarization}{\mref{ROUGE}{sec:rouge}}}]
-  [{\dl{extractive question answering}{\mref{EM}{sec:em}}}]
-  [{\dl{speech transcription}{\mref{WER}{sec:wer}}}]
-]
-\end{forest}
+\begin{decisionmap}{cyanhard}{cyanaccent}{Choosing an NLP metric}{This question guides you to pick a metric depending on your task.}
+\mapstep{}{What is the task?}
+\maproute{Translation}{%
+    \mapm{BLEU}{sec:bleu}{shared phrases, over the corpus}
+    \mapm{METEOR}{sec:meteor}{also matches stems and synonyms}
+    \mapm{TER}{sec:ter}{edits needed to reach the reference}}
+\maproute{Summarization}{%
+    \mapm{ROUGE}{sec:rouge}{words shared with a reference}}
+\maproute{Extractive question answering}{%
+    \mapm{EM}{sec:em}{answer matches a reference in full}}
+\maproute{Speech transcription}{%
+    \mapm{WER}{sec:wer}{word edits per reference word}}
 \mapnotes{Read some outputs when comparing models: a valid translation or answer may use different words from the reference. METEOR and BERTScore (p.~\pageref{sec:bertscore}) allow more flexible matching, but they can still miss errors in meaning.}
 \end{decisionmap}
 

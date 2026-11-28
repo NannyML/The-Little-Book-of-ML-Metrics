@@ -6,21 +6,17 @@ The figures follow a simulated model selecting applicants for an opportunity. Gr
 We first decide what should be equal. \emph{Demographic parity} requires selecting the same proportion from each group, regardless of qualifications. \emph{Separation} compares qualified and unqualified applicants separately, requiring equal selection rates within each category. \emph{Sufficiency} starts with the decisions: selected applicants should be qualified equally often across groups, and the same should hold among rejected applicants. These approaches check different aspects of decisions, so a model can meet one criterion and fail another.}{In this chapter}
 
 % ---------- Decision map ----------
-\begin{decisionmap}{coralhard}{coralaccent}{Which fairness criterion?}{Follow the branches to a criterion. The number next to it is its page.}
-\maproot{What should be equal across groups?}
-\begin{forest} dmap, large
-[, coordinate, l sep=0pt
-  [{\dl{the share of positive decisions}{\mref{Demographic Parity}{sec:demographic-parity}}}]
-  [{\dm{selection, given the true outcome}{Which outcomes?}}
-    [{\dl{qualified people only (TPR)}{\mref{Equality of Opportunity}{sec:equality-of-opportunity}}}]
-    [{\dl{qualified and unqualified\\(TPR and FPR)}{\mref{Equality of Odds}{sec:equality-of-odds}}}]
-  ]
-  [{\dm{the meaning of\\a prediction}{For labels or for scores?}}
-    [{\dl{labels: a positive is right equally often}{\mref{Predictive Parity}{sec:predictive-parity}}}]
-    [{\dl{scores: outcome rates match predicted probabilities}{\mref{Calibration within Groups}{sec:calibration-within-groups}}}]
-  ]
-]
-\end{forest}
+\begin{decisionmap}{coralhard}{coralaccent}{Choosing a fairness criterion}{This question guides you to pick a criterion depending on what should be equal across groups.}
+\setlength{\maproutew}{26mm}\setlength{\mapmetricw}{50mm}
+\mapstep{}{What should be equal across groups?}
+\maproute{The share of positive decisions}{%
+    \mapm{Demographic Parity}{sec:demographic-parity}{same selection rate}}
+\maproute{Selection, given the true outcome}{%
+    \mapm{Equality of Opportunity}{sec:equality-of-opportunity}{same TPR}
+    \mapm{Equality of Odds}{sec:equality-of-odds}{same TPR and FPR}}
+\maproute{The meaning of a prediction}{%
+    \mapm{Predictive Parity}{sec:predictive-parity}{same precision}
+    \mapm{Calibration within Groups}{sec:calibration-within-groups}{calibrated per group}}
 \mapnotes{Choose a criterion based on which decisions or errors would harm people in your application. Then report the other group differences too, because satisfying one fairness criterion can leave another unmet.}
 \end{decisionmap}
 

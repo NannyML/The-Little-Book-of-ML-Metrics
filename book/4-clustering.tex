@@ -6,28 +6,27 @@ If the documents already have topic labels, we can use them to evaluate the grou
 Without topic labels, we can still examine how close the documents in each cluster are to one another and how far apart the clusters are. These \textit{internal} evaluations use the numerical features and a measure of distance to assess the grouping. This chapter covers both approaches, explaining what we can learn from each when comparing clustering results.}{In this chapter}
 
 % ---------- Decision map ----------
-\begin{decisionmap}{orangelight}{orangeaccent}{Which clustering metric?}{Follow the branches to a metric. The number next to it is its page.}
-\maproot{Do you have reference labels or another clustering?}
-\begin{forest} dmap, wide
-[, coordinate, l sep=0pt
-  [{\dm{yes}{How do you compare the two labelings?}}
-    [{\dl{look at the table}{\mref{Contingency Matrix}{sec:contingency-matrix}}}]
-    [{\dl{look at pairs, as a $2 \times 2$}{\mref{Pair Confusion Matrix}{sec:pair-confusion-matrix}}}]
-    [{\dl{pairs agreed on (ARI corrects for chance)}{\mref{Rand Index}{sec:rand-index}}}]
-    [{\dl{pairwise precision and recall}{\mref{FMI}{sec:fmi}}}]
-    [{\dl{shared information (NMI, AMI)}{\mref{Mutual Info Score}{sec:mutual-info-score}}}]
-    [{\dl{is each cluster pure?}{\mref{Homogeneity Score}{sec:homogeneity-score}}}]
-    [{\dl{is each class kept together?}{\mref{Completeness Score}{sec:completeness-score}}}]
-    [{\dl{both at once}{\mref{V-Measure}{sec:v-measure}}}]
-  ]
-  [{\dm{no}{What makes a cluster good?}}
-    [{\dl{points closer to their own cluster\\than to the next one}{\mref{Silhouette Score}{sec:silhouette-score}}}]
-    [{\dl{clusters far apart relative to their spread}{\mref{CH Index}{sec:ch-index}}}]
-    [{\dl{far from the most similar cluster}{\mref{Davies-Bouldin Index}{sec:davies-bouldin-index}}}]
-  ]
-]
-\end{forest}
-\mapnotes{Check some clusters yourself, even when the scores look good. Distance-based scores judge how tightly points group together and how far apart the groups lie; they do not tell you whether those groups are useful for your task. The scores that need no labels also apply when you have them.}
+\begin{decisionmap}{orangelight}{orangeaccent}{Choosing a clustering metric}{These questions guide you to pick a metric depending on whether you have reference labels and how you want to compare them.}
+\setlength{\maproutew}{24mm}\setlength{\mapmetricw}{44mm}
+\mapstep{1}{Do you have reference labels or another clustering?}
+\maproute{No}{%
+    \mapm{CH Index}{sec:ch-index}{spread between vs.\ within}
+    \mapm{Davies-Bouldin Index}{sec:davies-bouldin-index}{each vs.\ its most similar}
+    \mapm{Silhouette Score}{sec:silhouette-score}{own cluster vs.\ the nearest}}
+\maproute{Yes}{Go to question 2}
+\mapstep{2}{How do you compare the two labelings?}
+\maproute{Cell by cell}{%
+    \mapm{Contingency Matrix}{sec:contingency-matrix}{class-by-cluster counts}}
+\maproute{By pairs of points}{%
+    \mapm{Rand Index}{sec:rand-index}{pairs both agree on}
+    \mapm{Pair Confusion Matrix}{sec:pair-confusion-matrix}{pairs together or apart}
+    \mapm{FMI}{sec:fmi}{pair precision and recall}}
+\maproute{By shared information}{%
+    \mapm{Mutual Info Score}{sec:mutual-info-score}{shared information}
+    \mapm{Completeness Score}{sec:completeness-score}{each class in one cluster}
+    \mapm{Homogeneity Score}{sec:homogeneity-score}{each cluster has one class}
+    \mapm{V-Measure}{sec:v-measure}{both of the above}}
+\mapnotes{Check some clusters yourself, even when the scores look good. Distance-based scores judge how tightly points group together and how far apart the groups lie; they do not tell you whether those groups are useful for your task. The scores that need no labels also apply when you have them. With reference labels, you can also match each cluster to a class and score the result like a classifier.}
 \end{decisionmap}
 
 

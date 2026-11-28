@@ -6,35 +6,39 @@ We begin with the confusion matrix, which counts correct predictions and each ty
 Many classifiers also predict probabilities. A filter may flag email once its spam probability exceeds a cutoff. Alongside decision metrics, we check whether spam receives higher scores than legitimate email and how much probability the model assigns to the correct categories.}{In this chapter}
 
 % ---------- Decision map ----------
-\begin{decisionmap}{purplelight}{purpleaccent}{Which classification metric?}{Follow the branches to a metric. The number next to it is its page.}
-\maproot{What are you judging?}
-\begin{forest} dmap, compact
-[, coordinate, l sep=0pt
-  [{\dm{probabilities}{What should the score show?}}
-    [{\dl{punishes confident errors}{\mref{Log Loss}{sec:log-loss}}}]
-    [{\dl{squared probability error}{\mref{Brier Score Loss}{sec:brier-score-loss}}}]
-    [{\dl{skill over the base rate}{\mref{D-squared Log Loss Score}{sec:d-squared-log-loss-score}}}]
-  ]
-  [{\dm{ranking before a threshold}{What should it show?}}
-    [{\dl{positives above negatives}{\mref{ROC AUC}{sec:roc-auc}}}]
-    [{\dl{precision on the positives}{\mref{PR AUC}{sec:pr-auc}}}]
-  ]
-  [{\dm{labels at\\a threshold}{Know the error costs?}}
-    [{\dl{yes}{\mref{EC}{sec:ec}}}]
-    [{\dl{no; overall share correct}{\mref{Accuracy}{sec:accuracy}}}]
-    [{\dm{no; specific\\error types}{Which errors matter?}}
-      [{\dl{missed positives}{\mref{TPR (Recall)}{sec:tpr-recall-sensitivity}, \mref{FNR}{sec:fnr}}}]
-      [{\dl{false alarms among flags}{\mref{Precision}{sec:precision}}}]
-      [{\dl{false alarms per negative}{\mref{FPR}{sec:fpr}, \mref{TNR}{sec:tnr-specificity}}}]
-      [{\dl{both, traded off}{\mref{F1-score}{sec:f1-score}, \mref{F-beta}{sec:f-beta}}}]
-      [{\dl{both, in one score}{\mref{MCC}{sec:mcc}, \mref{Balanced Accuracy}{sec:balanced-accuracy}, \mref{P4-metric}{sec:p4-metric}}}]
-      [{\dl{overlap of predicted\\and actual positives}{\mref{Jaccard Index}{sec:jaccard-index}}}]
-    ]
-  ]
-  [{\dl{agreement between raters}{\mref{Cohen's Kappa}{sec:cohen-s-kappa}}}]
-]
-\end{forest}
-\mapnotes{Inspect the confusion matrix (p.~\pageref{sec:confusion-matrix}) at the threshold you plan to use. A high AUC can still leave you with too many false alarms or missed positives at that threshold.}
+\begin{decisionmap}{purplelight}{purpleaccent}{Choosing a classification metric}{These questions guide you to pick a metric depending on what your model outputs and which errors matter to you.}
+\setlength{\mapmetricw}{31mm}\setlength{\maproutesep}{4pt}\setlength{\mapstepsep}{8pt}
+\mapstep{1}{What are you judging?}
+\maproute{Probabilities}{%
+    \mapm{Brier Score Loss}{sec:brier-score-loss}{squared gap to the $0$/$1$ outcome}
+    \mapm{Log Loss}{sec:log-loss}{punishes confident mistakes}
+    \mapm{D2 Log Loss}{sec:d-squared-log-loss-score}{log loss vs.\ a constant baseline}}
+\maproute{A ranking}{%
+    \mapm{ROC AUC}{sec:roc-auc}{positives ranked above negatives}
+    \mapm{PR AUC}{sec:pr-auc}{precision across recall levels}}
+\maproute{Rater agreement}{%
+    \mapm{Cohen's Kappa}{sec:cohen-s-kappa}{agreement beyond chance}}
+\maproute{Predicted labels}{Go to question 2}
+\mapstep{2}{Which errors matter?}
+\maproute{Known error costs}{%
+    \mapm{EC}{sec:ec}{average cost of the decisions}}
+\maproute{All errors alike}{%
+    \mapm{Accuracy}{sec:accuracy}{share of correct labels}}
+\maproute{Missed positives}{%
+    \mapm{FNR}{sec:fnr}{share of positives missed}
+    \mapm{TPR (Recall)}{sec:tpr-recall-sensitivity}{share of positives found}}
+\maproute{False alarms}{%
+    \mapm{FPR}{sec:fpr}{share of negatives flagged}
+    \mapm{TNR}{sec:tnr-specificity}{share of negatives not flagged}
+    \mapm{Precision}{sec:precision}{share of flags that are right}}
+\maproute{Both, in one score}{%
+    \mapm{Balanced Accuracy}{sec:balanced-accuracy}{average recall across classes}
+    \mapm{F1-score}{sec:f1-score}{balances precision and recall}
+    \mapm{F-beta}{sec:f-beta}{F1, tilted to recall or precision}
+    \mapm{Jaccard Index}{sec:jaccard-index}{overlap with the actual positives}
+    \mapm{P4-metric}{sec:p4-metric}{F1, extended to the negative class}
+    \mapm{MCC}{sec:mcc}{correlation with the true labels}}
+\mapnotes{Whatever you choose, check the confusion matrix (p.~\pageref{sec:confusion-matrix}) at the threshold you plan to use.}
 \end{decisionmap}
 
 % ---------- Confusion Matrix ----------

@@ -454,8 +454,9 @@ label={[yshift=-7.5mm]above:\strut\textbf{Weaknesses}}, anchor=north west] (b) a
 \newcommand{\mapref}[2]{\textbf{#1}~{\color{mapsoft}\pageref{#2}}}
 \newcommand{\mapmetric}[1]{{\raggedright\mapsize\nohyph\let\\\newline\let\mref\mapref\noindent#1\par}}
 \newcommand{\maprule}{\par\vspace{3.5pt}{\color{black!14}\hrule height 0.4pt}\vspace{4pt}}
+\newlength{\mapstepsep}\setlength{\mapstepsep}{14pt}
 \newcommand{\mapstep}[2]{%
-    \par\vspace{14pt}\noindent{\fontsize{11.5}{14}\selectfont\bfseries #1\enspace #2\par}\vspace{9pt}}
+    \par\vspace{\mapstepsep}\noindent{\fontsize{11.5}{14}\selectfont\bfseries\if\relax\detokenize{#1}\relax\else #1\enspace\fi #2\par}\vspace{9pt}}
 \newcommand{\mapanswer}[2]{%
     \noindent\parbox[t]{\dimexpr\mapfamw+\mapcasew\relax}{\raggedright\rightskip=2mm plus 1fil\mapsize\nohyph #1}%
     \parbox[t]{\dimexpr\linewidth-\mapfamw-\mapcasew\relax}{\mapmetric{#2}}\maprule}
@@ -470,11 +471,13 @@ label={[yshift=-7.5mm]above:\strut\textbf{Weaknesses}}, anchor=north west] (b) a
 %   \mapstep{1}{Question?}
 %   \maproute{answer}{\mapm{Metric}{sec:label}{note} \mapm{..}{..}{..}}
 \newlength{\maproutew}\setlength{\maproutew}{28mm}
+% space between answers; a long map may tighten it
+\newlength{\maproutesep}\setlength{\maproutesep}{8pt}
 \newlength{\mapmetricw}\setlength{\mapmetricw}{27.5mm}
 \newcommand{\maprsize}{\fontsize{9.8}{12.2}\selectfont}
 \newcommand{\maproute}[2]{%
     \noindent\parbox[t]{\maproutew}{\raggedright\rightskip=2mm plus 1fil\maprsize\nohyph #1}%
-    \parbox[t]{\dimexpr\linewidth-\maproutew\relax}{\maprsize\setlength{\parskip}{0pt}#2}\par\vspace{8pt}}
+    \parbox[t]{\dimexpr\linewidth-\maproutew\relax}{\maprsize\setlength{\parskip}{0pt}#2}\par\vspace{\maproutesep}}
 % a metric, its page and why you would pick it
 \newcommand{\mapm}[3]{%
     \noindent\parbox[t]{\mapmetricw}{\raggedright\rightskip=0pt plus 1fil\maprsize\nohyph\textbf{#1}~{\color{mapsoft}\pageref{#2}}}%

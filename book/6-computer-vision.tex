@@ -4,25 +4,19 @@ Computer vision models extract information from images or transform the images t
 This chapter introduces metrics for those comparisons. Pixel Accuracy and Dice compare the regions a model labels with an annotated image; Panoptic Quality also checks whether it separates individual objects. PCK and OKS measure errors in landmark positions. For image restoration, PSNR compares pixel values, while SSIM compares local brightness, contrast and structure.}{In this chapter}
 
 % ---------- Decision map ----------
-\begin{decisionmap}{mintlight}{mintaccent}{Which metric for\\computer vision?}{Follow the branches to a metric. The number next to it is its page.}
-\maproot{What does the model output?}
-\begin{forest} dmap, large, where n children=0{text width=5.3cm}{}
-[, coordinate, l sep=0pt
-  [{\dm{a reconstructed image}{Which kind of fidelity?}}, text width=3.6cm
-    [{\dl{pixel by pixel}{\mref{PSNR}{sec:psnr}}}]
-    [{\dl{perceived structure}{\mref{SSIM}{sec:ssim}}}]
-  ]
-  [{\dm{a segmentation mask}{What must it show?}}, text width=3.6cm
-    [{\dl{the share of correct pixels}{\mref{Pixel Accuracy}{sec:pixel-accuracy}}}]
-    [{\dl{the overlap, per class}{\mref{S{\o}rensen--Dice Coefficient}{sec:sorensen-dice-coefficient}}}]
-    [{\dl{instances, segment by segment}{\mref{PQ}{sec:pq}}}]
-  ]
-  [{\dm{keypoints}{How strict should ``correct'' be?}}
-    [{\dl{within a fraction of body size}{\mref{PCK}{sec:pck}}}]
-    [{\dl{a COCO-style tolerance}{\mref{OKS}{sec:oks}}}]
-  ]
-]
-\end{forest}
+\begin{decisionmap}{mintlight}{mintaccent}{Choosing a computer vision metric}{This question guides you to pick a metric depending on what your model outputs.}
+\setlength{\mapmetricw}{31mm}
+\mapstep{}{What does your model output?}
+\maproute{A reconstructed image}{%
+    \mapm{PSNR}{sec:psnr}{pixel error, in decibels}
+    \mapm{SSIM}{sec:ssim}{brightness, contrast and structure}}
+\maproute{A segmentation mask}{%
+    \mapm{Pixel Accuracy}{sec:pixel-accuracy}{share of pixels labeled correctly}
+    \mapm{S{\o}rensen--Dice}{sec:sorensen-dice-coefficient}{overlap with the true region}
+    \mapm{PQ}{sec:pq}{matches each object, then scores it}}
+\maproute{Keypoints}{%
+    \mapm{PCK}{sec:pck}{share near the annotation}
+    \mapm{OKS}{sec:oks}{tolerance per size and keypoint}}
 \mapnotes{Keep the evaluation setup fixed when comparing models, including preprocessing and how scores are averaged across images or classes. For image restoration, inspect the images alongside PSNR and SSIM to see which differences each score captures.}
 \end{decisionmap}
 

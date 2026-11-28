@@ -6,30 +6,28 @@ To evaluate that order, we need to know which items are useful for the query or 
 For recommendations, we also look beyond relevance. A movie list might suit a viewer's interests but offer little variety or nothing they have not seen before. The final pages introduce ways to measure variety, discovery and how much of the available catalog a system recommends across its users.}{In this chapter}
 
 % ---------- Decision map ----------
-\begin{decisionmap}{corallight}{coralaccent}{Which ranking metric?}{Follow the branches to a metric. The number next to it is its page.}
-\maproot{What do you know about relevance?}
-\begin{forest} dmap, wide
-[, coordinate, l sep=0pt
-  [{\dm{yes or no}{What matters about the list?}}
-    [{\dl{where the first relevant result lands}{\mref{MRR}{sec:mrr}}}]
-    [{\dl{whether anything relevant is in the top $K$}{\mref{Hit Rate}{sec:hit-rate}}}]
-    [{\dl{how much of the top $K$ is relevant}{\mref{@K Metrics}{sec:k-metrics}}}]
-    [{\dl{how early all relevant results appear}{\mref{MAP}{sec:map}}}]
-  ]
-  [{\dm{a grade}{How should position count?}}
-    [{\dl{not at all}{\mref{CG}{sec:cg}}}]
-    [{\dl{top positions count more}{\mref{DCG}{sec:dcg}}}]
-    [{\dl{and comparable across queries}{\mref{nDCG}{sec:ndcg}}}]
-  ]
-  [{\dl{a rating or a preference:\\is each pair in order?}{\mref{FCP}{sec:fcp}}}]
-  [{\dm{beyond\\relevance}{Which quality of the list?}}
-    [{\dl{items unlike each other}{\mref{Diversity}{sec:diversity}}}]
-    [{\dl{how uncommon the items are}{\mref{Novelty}{sec:novelty}}}]
-    [{\dl{relevant and unexpected}{\mref{Serendipity}{sec:serendipity}}}]
-    [{\dl{share of the catalog ever shown}{\mref{Coverage}{sec:coverage}}}]
-  ]
-]
-\end{forest}
+\begin{decisionmap}{corallight}{coralaccent}{Choosing a ranking metric}{These questions guide you to pick a metric depending on what you know about relevance and what else the list should do.}
+\mapstep{1}{What do you know about relevance?}
+\maproute{Relevant or not}{%
+    \mapm{@K Metrics}{sec:k-metrics}{precision and recall in the top $K$}
+    \mapm{MRR}{sec:mrr}{rank of the first relevant item}
+    \mapm{MAP}{sec:map}{how early all relevant items appear}
+    \mapm{Hit Rate}{sec:hit-rate}{share of users with a hit in the top $K$}}
+\maproute{A relevance grade}{%
+    \mapm{CG}{sec:cg}{total relevance, position ignored}
+    \mapm{DCG}{sec:dcg}{top positions count more}
+    \mapm{nDCG}{sec:ndcg}{DCG compared with the ideal order}}
+\maproute{A rating or a preference}{%
+    \mapm{FCP}{sec:fcp}{share of pairs in the preferred order}}
+\mapstep{2}{What else should the list do?}
+\maproute{Offer variety}{%
+    \mapm{Diversity}{sec:diversity}{how unlike each other the items are}}
+\maproute{Surface rare items}{%
+    \mapm{Novelty}{sec:novelty}{how uncommon the items are}}
+\maproute{Surprise usefully}{%
+    \mapm{Serendipity}{sec:serendipity}{relevant and unexpected}}
+\maproute{Reach the catalog}{%
+    \mapm{Coverage}{sec:coverage}{share of the catalog recommended}}
 \mapnotes{Compare models using the same candidate items and relevance judgments, with $K$ set for the list or retrieval stage you care about. When discovery also matters, check novelty or diversity alongside relevance.}
 \end{decisionmap}
 

@@ -11,33 +11,25 @@ We begin with text, then move to images and speech. The final pages trace severa
 and how they changed as models improved.}{In this chapter}
 
 % ---------- Decision map ----------
-\begin{decisionmap}{purplehard}{purpleaccent}{Which generative AI metric?}{Follow the branches to a metric. The number next to it is its page.}
-\maproot{What is being generated?}
-\begin{forest} dmap
-[, coordinate, l sep=0pt
-  [{\dm{text}{Compared against what?}}
-    [{\dl{held-out text}{\mref{Perplexity}{sec:perplexity}}}]
-    [{\dl{one reference, by meaning}{\mref{BERTScore}{sec:bertscore}}}]
-    [{\dl{a corpus of human text}{\mref{MAUVE}{sec:mauve}}}]
-    [{\dl{other models, same tasks}{\mref{Benchmarks}{sec:benchmarks}}}]
-  ]
-  [{\dm{images}{Compared against what?}}
-    [{\dl{nothing: quality and diversity of a set}{\mref{IS}{sec:is}}}]
-    [{\dl{a reference set}{\mref{FID}{sec:fid}}}]
-    [{\dl{one reference image}{\mref{LPIPS}{sec:lpips}}}]
-    [{\dm{the prompt}{One score or per detail?}}
-      [{\dl{one fast score:\\embedding similarity}{\mref{CLIP Score}{sec:clip-score}}}]
-      [{\dl{one score that checks\\composition}{\mref{VQAScore}{sec:vqascore}}}]
-      [{\dl{per detail: which\\ones failed}{\mref{DSG}{sec:dsg}}}]
-    ]
-  ]
-  [{\dm{speech or audio}{What to measure?}}, text width=2.6cm
-    [{\dl{quality, rated by listeners}{\mref{MOS}{sec:mos}}}]
-    [{\dl{quality, predicted against\\a clean reference}{\mref{PESQ}{sec:pesq}}}]
-    [{\dl{intelligibility, predicted\\against a clean reference}{\mref{STOI}{sec:stoi}}}]
-  ]
-]
-\end{forest}
+\begin{decisionmap}{purplehard}{purpleaccent}{Choosing a generative AI metric}{This question guides you to pick a metric depending on what your model generates.}
+\mapstep{}{What is being generated?}
+\maproute{Text}{%
+    \mapm{Perplexity}{sec:perplexity}{how well it predicts real text}
+    \mapm{BERTScore}{sec:bertscore}{meaning match with a reference}
+    \mapm{MAUVE}{sec:mauve}{sets of generated vs.\ human text}
+    \mapm{Benchmarks}{sec:benchmarks}{models compared on the same tasks}}
+\maproute{Images}{%
+    \mapm{IS}{sec:is}{label confidence and variety}
+    \mapm{FID}{sec:fid}{features compared with real images}
+    \mapm{LPIPS}{sec:lpips}{perceptual distance to one reference}}
+\maproute{Images, against the prompt}{%
+    \mapm{CLIP Score}{sec:clip-score}{image--text embedding similarity}
+    \mapm{DSG}{sec:dsg}{one yes/no question per detail}
+    \mapm{VQAScore}{sec:vqascore}{a VQA model's yes to the prompt}}
+\maproute{Speech or audio}{%
+    \mapm{MOS}{sec:mos}{quality rated by listeners}
+    \mapm{PESQ}{sec:pesq}{quality vs.\ a clean original}
+    \mapm{STOI}{sec:stoi}{intelligibility vs.\ clean speech}}
 \mapnotes{Inspect some generated outputs alongside their scores. Check what the metric may miss, such as factual mistakes in text or requested details missing from an image.}
 \end{decisionmap}
 
